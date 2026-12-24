@@ -17,22 +17,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.9'
-          
-      # 💡 建议：加上缓存步骤，可以减少安装依赖的时间，节省 Actions 额度
-      - name: Cache pip packages
-        uses: actions/cache@v3
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
-          
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
       - name: Install dependencies
         run: pip install -r requirements.txt
           
